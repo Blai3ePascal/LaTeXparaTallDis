@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="es" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curso de LaTeX - Sesión 2</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Merriweather:ital,wght@0,300;0,700;1,300&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Merriweather', 'serif'],
+                    },
+                    colors: {
+                        pastel: {
+                            bg: '#fffbf0', 
+                            card: '#ffffff',
+                            primary: '#4f46e5',
+                            secondary: '#db2777', 
+                            text: '#1e293b', 
+                            accent: '#fef3c7' 
+                        },
+                        dark: {
+                            bg: '#0f172a',
+                            card: '#1e293b', 
+                            primary: '#38bdf8',
+                            secondary: '#818cf8', 
+                            text: '#f1f5f9'
+                        },
+                        eclipse: {
+                            bg: '#e5e5e5',
+                            card: '#ffffff',
+                            primary: '#171717', 
+                            secondary: '#525252', 
+                            text: '#000000'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body, div, p, h1, h2, h3, button, input, section, select, textarea, span, li, table, th, td {
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .theme-eclipse { filter: grayscale(100%); }
+        
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        .light .card-shadow {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        kbd {
+            display: inline-block;
+            padding: 0.1em 0.4em;
+            font-size: 0.85em;
+            font-weight: 700;
+            line-height: 1;
+            color: var(--tw-prose-code);
+            white-space: nowrap;
+            vertical-align: middle;
+            background-color: #f3f4f6;
+            border: 1px solid #e5e7eb;
+            border-radius: 4px;
+            box-shadow: 0 1px 1px rgba(0,0,0,0.1);
+        }
+        .dark kbd {
+            background-color: #374151;
+            border-color: #4b5563;
+            color: #e5e7eb;
+        }
+
+        code {
+            font-family: 'Courier New', Courier, monospace;
+            background-color: rgba(99, 102, 241, 0.1);
+            color: #4f46e5;
+            padding: 0.1rem 0.3rem;
+            border-radius: 0.25rem;
+        }
+        .dark code {
+            background-color: rgba(56, 189, 248, 0.1);
+            color: #38bdf8;
+        }
+
+        .latex-block {
+            font-family: 'Courier New', Courier, monospace;
+            overflow-x: auto;
+            white-space: pre;
+        }
+        .latex-cmd { color: #d946ef; font-weight: bold; } 
+        .dark .latex-cmd { color: #e879f9; }
+        .latex-arg { color: #3b82f6; } 
+        .dark .latex-arg { color: #60a5fa; }
+        .latex-opt { color: #10b981; } 
+        .dark .latex-opt { color: #34d399; }
+        .latex-comment { color: #9ca3af; font-style: italic; }
+        .latex-math { color: #f59e0b; } 
+        .dark .latex-math { color: #fbbf24; }
+    </style>
+</head>
+<body class="bg-pastel-bg text-pastel-text transition-colors duration-300 min-h-screen flex flex-col">
+
+    <header class="sticky top-0 z-50 backdrop-blur-md bg-white/80 dark:bg-slate-900/90 border-b border-gray-200 dark:border-gray-700 shadow-sm transition-all">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center gap-4">
+            <div class="flex items-center gap-3 flex-1 min-w-0">
+                <div class="bg-indigo-100 dark:bg-slate-700 p-2 rounded-lg flex-shrink-0">
+                    <i class="ph-fill ph-sigma text-2xl text-indigo-600 dark:text-sky-400"></i>
+                </div>
+                <div class="flex flex-col min-w-0">
+                    <h1 class="font-serif font-bold text-sm md:text-lg leading-tight truncate md:text-wrap md:leading-snug text-slate-800 dark:text-white">
+                        Curso de LaTeX - Sesión 2
+                    </h1>
+                    <p class="text-[10px] md:text-xs text-slate-500 dark:text-gray-400 font-medium truncate md:text-wrap leading-tight">
+                        Listas, Matemáticas, Tablas, Bibliografía y Personalización Avanzada
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex bg-gray-100 dark:bg-slate-800 rounded-full p-1 shadow-inner flex-shrink-0">
+                <button onclick="setTheme('light')" class="p-2 rounded-full hover:bg-white dark:hover:bg-slate-700 transition-all text-amber-600" title="Modo Día (Claro)">
+                    <i class="ph-fill ph-sun"></i>
+                </button>
+                <button onclick="setTheme('dark')" class="p-2 rounded-full hover:bg-white dark:hover:bg-slate-700 transition-all text-slate-400 dark:text-sky-300" title="Modo Noche">
+                    <i class="ph-fill ph-moon-stars"></i>
+                </button>
+                <button onclick="setTheme('eclipse')" class="p-2 rounded-full hover:bg-white dark:hover:bg-slate-700 transition-all text-gray-600" title="Modo Eclipse (Alto Contraste)">
+                    <i class="ph-fill ph-circle-half"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <nav class="container mx-auto px-4 mt-6 overflow-x-auto no-scrollbar">
+        <div class="flex space-x-2 min-w-max pb-2">
+            <button onclick="switchTab('listas')" class="nav-btn active flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-all bg-indigo-600 text-white shadow-md dark:bg-sky-600 dark:text-white border border-transparent">
+                <i class="ph ph-list-bullets"></i> Listas
+            </button>
+            <button onclick="switchTab('mates-basicas')" class="nav-btn flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-all hover:bg-gray-200 text-slate-600 dark:text-gray-300 dark:hover:bg-slate-800 border border-transparent">
+                <i class="ph ph-function"></i> Matemáticas Básicas
+            </button>
+            <button onclick="switchTab('mates-avanzadas')" class="nav-btn flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-all hover:bg-gray-200 text-slate-600 dark:text-gray-300 dark:hover:bg-slate-800 border border-transparent">
+                <i class="ph ph-pi"></i> Matemáticas Avanzadas
+            </button>
+            <button onclick="switchTab('tablas')" class="nav-btn flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-all hover:bg-gray-200 text-slate-600 dark:text-gray-300 dark:hover:bg-slate-800 border border-transparent">
+                <i class="ph ph-table"></i> Tablas
+            </button>
+            <button onclick="switchTab('bibliografia')" class="nav-btn flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-all hover:bg-gray-200 text-slate-600 dark:text-gray-300 dark:hover:bg-slate-800 border border-transparent">
+                <i class="ph ph-books"></i> Bibliografía
+            </button>
+            <button onclick="switchTab('colores')" class="nav-btn flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-all hover:bg-gray-200 text-slate-600 dark:text-gray-300 dark:hover:bg-slate-800 border border-transparent">
+                <i class="ph ph-palette"></i> Colores
+            </button>
+            <button onclick="switchTab('comandos')" class="nav-btn flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-all hover:bg-gray-200 text-slate-600 dark:text-gray-300 dark:hover:bg-slate-800 border border-transparent">
+                <i class="ph ph-brackets-curly"></i> Comandos
+            </button>
+            <button onclick="switchTab('xelatex')" class="nav-btn flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-all hover:bg-gray-200 text-slate-600 dark:text-gray-300 dark:hover:bg-slate-800 border border-transparent">
+                <i class="ph ph-text-t"></i> XeLaTeX
+            </button>
+            <button onclick="switchTab('clases')" class="nav-btn flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-all hover:bg-gray-200 text-slate-600 dark:text-gray-300 dark:hover:bg-slate-800 border border-transparent">
+                <i class="ph ph-file-plus"></i> Crear Clases
+            </button>
+        </div>
+    </nav>
+
+    <main class="container mx-auto px-4 py-8 flex-grow max-w-5xl">
+        
+        <section id="listas" class="tab-content block animate-fade-in">
+            <div class="bg-white dark:bg-slate-800 rounded-2xl p-8 card-shadow border border-transparent dark:border-slate-700">
+                <h2 class="font-serif text-3xl text-slate-800 dark:text-sky-100 mb-6">Listas: Organizando la Información</h2>
+                <div class="prose dark:prose-invert max-w-none text-slate-600 dark:text-gray-300 leading-relaxed space-y-4">
+                    <p>LaTeX ofrece tres tipos principales de listas para estructurar la información de manera clara.</p>
+                    
+                    <h3 class="text-xl font-bold mt-6 mb-2 text-slate-700 dark:text-white">1. Listas No Ordenadas (Viñetas)</h3>
+                    <p>Se utiliza el entorno <code>itemize</code>. Ideal para listas donde el orden no importa.</p>
+                    <div class="relative group">
+                        <div class="absolute right-2 top-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                            <button onclick="copyToClipboard(this.parentElement.nextElementSibling.innerText)" class="bg-indigo-600 text-white text-xs px-2 py-1 rounded hover:bg-indigo-700">Copiar</button>
+                        </div>
+                        <pre class="latex-block bg-gray-100 dark:bg-slate-950 p-4 rounded-lg border border-gray-200 dark:border-slate-800 text-sm overflow-x-auto"><span class="latex-cmd">\begin</span><span class="text">{</span><span class="latex-arg">itemize</span><span class="text">}</span>
+    <span class="latex-cmd">\item</span> <span class="text">Manzanas</span>
+    <span class="latex-cmd">\item</span> <span class="text">Naranjas</span>
+    <span class="latex-cmd">\item</span> <span class="text">Peras</span>
+<span class="latex-cmd">\end</span><span class="text">{</span><span class="latex-arg">itemize</span><span class="text">}</span></pre>
+                    </div>
+
+                    <h3 class="text-xl font-bold mt-6 mb-2 text-slate-700 dark:text-white">2. Listas Ordenadas (Numeradas)</h3>
+                    <p>Se utiliza el entorno <code>enumerate</code>. LaTeX se encarga de la numeración automática (1, 2, 3...).</p>
+                    <div class="relative group">
+                        <div class="absolute right-2 top-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                            <button onclick="copyToClipboard(this.parentElement.nextElementSibling.innerText)" class="bg-indigo-600 text-white text-xs px-2 py-1 rounded hover:bg-indigo-700">Copiar</button>
+                        </div>
+                        <pre class="latex-block bg-gray-100 dark:bg-slate-950 p-4 rounded-lg border border-gray-200 dark:border-slate-800 text-sm overflow-x-auto"><span class="latex-cmd">\begin</span><span class="text">{</span><span class="latex-arg">enumerate</span><span class="text">}</span>
+    <span class="latex-cmd">\item</span> <span class="text">Primer paso: Abrir el editor.</span>
+    <span class="latex-cmd">\item</span> <span class="text">Segundo paso: Escribir código.</span>
+    <span class="latex-cmd">\item</span> <span class="text">Tercer paso: Compilar.</span>
+<span class="latex-cmd">\end</span><span class="text">{</span><span class="latex-arg">enumerate</span><span class="text">}</span></pre>
+                    </div>
+
+                    <h3 class="text-xl font-bold mt-6 mb-2 text-slate-700 dark:text-white">3. Listas de Descripción</h3>
+                    <p>Se utiliza el entorno <code>description</code>. Útil para diccionarios o listas de definiciones donde cada ítem tiene una etiqueta personalizada.</p>
+                    <div class="relative group">
+                        <div class="absolute right-2 top-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                            <button onclick="copyToClipboard(this.parentElement.nextElementSibling.innerText)" class="bg-indigo-600 text-white text-xs px-2 py-1 rounded hover:bg-indigo-700">Copiar</button>
+                        </div>
+                        <pre class="latex-block bg-gray-100 dark:bg-slate-950 p-4 rounded-lg border border-gray-200 dark:border-slate-800 text-sm overflow-x-auto"><span class="latex-cmd">\begin</span><span class="text">{</span><span class="latex-arg">description</span><span class="text">}</span>
+    <span class="latex-cmd">\item</span><span class="text">[</span><span class="latex-opt">LaTeX</span><span class="text">] Sistema de composición de textos.</span>
+    <span class="latex-cmd">\item</span><span class="text">[</span><span class="latex-opt">HTML</span><span class="text">] Lenguaje de marcado para la web.</span>
+<span class="latex-cmd">\end</span><span class="text">{</span><span class="latex-arg">description</span><span class="text">}</span></pre>
+                    </div>
+
+                    <h3 class="text-xl font-bold mt-6 mb-2 text-slate-700 dark:text-white">Personalización con <code>enumitem</code></h3>
+                    <p>El paquete <code>enumitem</code> es esencial para personalizar las listas (cambiar viñetas, márgenes, estilo de numeración).</p>
+                    <div class="code-block-container">
+                        <pre class="latex-block bg-gray-100 dark:bg-slate-950 p-4 rounded-lg border border-gray-200 dark:border-slate-800 text-sm overflow-x-auto"><span class="latex-cmd">\usepackage</span><span class="text">{</span><span class="latex-arg">enumitem</span><span class="text">}</span>
+
+<span class="latex-comment">% Lista con números romanos en negrita y sin espacio vertical extra</span>
+<span class="latex-cmd">\begin</span><span class="text">{</span><span class="latex-arg">enumerate</span><span class="text">}[</span><span class="latex-opt">label=\textbf{\roman*.}, noitemsep</span><span class="text">]</span>
+    <span class="latex-cmd">\item</span> <span class="text">Elemento i</span>
+    <span class="latex-cmd">\item</span> <span class="text">Elemento ii</span>
+<span class="latex-cmd">\end</span><span class="text">{</span><span class="latex-arg">enumerate</span><span class="text">}</span></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="mates-basicas" class="tab-content hidden">
+            <div class="bg-white dark:bg-slate-800 rounded-2xl p-8 card-shadow border border-transparent dark:border-slate-700">
+                <h2 class="font-serif text-3xl text-slate-800 dark:text-sky-100 mb-6">Matemáticas Básicas</h2>
+                <div class="prose dark:prose-invert max-w-none text-slate-600 dark:text-gray-300 leading-relaxed space-y-4">
+                    <p>LaTeX es el estándar mundial para escribir matemáticas debido a su potencia y calidad tipográfica. Para escribir fórmulas, necesitamos entrar en el "modo matemático".</p>
+
+                    <h3 class="text-xl font-bold mt-6 mb-2 text-slate-700 dark:text-white">Modos Matemáticos</h3>
+                    <ul class="list-disc list-inside space-y-2">
+                        <li><strong>En línea (Inline):</strong> La fórmula aparece dentro del texto. Se usa el signo de dólar <code>$ ... $</code>.
+                            <br><code class="text-sm">La ecuación $E=mc^2$ es famosa.</code>
+                        </li>
+                        <li><strong>Resaltado (Display):</strong> La fórmula aparece centrada en una línea aparte. Se usan corchetes escapados <code>\[ ... \]</code>.
+                            <br><code class="text-sm">La fórmula es: \[ x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a} \]</code>
+                        </li>
+                    </ul>
+
+                    <h3 class="text-xl font-bold mt-6 mb-2 text-slate-700 dark:text-white">Elementos Comunes</h3>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <h4 class="font-bold text-indigo-600 dark:text-sky-400 mb-2">Subíndices y Superíndices</h4>
+                            <p>Usa <code>_</code> para subíndices y <code>^</code> para superíndices. Si tienen más de un carácter, usa llaves <code>{}</code>.</p>
+                            <pre class="latex-block bg-gray-100 dark:bg-slate-950 p-2 rounded text-xs overflow-x-auto"><span class="latex-math">$x_1$</span>, <span class="latex-math">$x^{2}$</span>, <span class="latex-math">$e^{x+y}$</span>, <span class="latex-math">$a_{ij}$</span></pre>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-indigo-600 dark:text-sky-400 mb-2">Fracciones y Raíces</h4>
+                            <p>Comandos intuitivos para estructuras complejas.</p>
+                            <pre class="latex-block bg-gray-100 dark:bg-slate-950 p-2 rounded text-xs overflow-x-auto"><span class="latex-cmd">\frac</span><span class="text">{</span><span class="latex-arg">numerador</span><span class="text">}{</span><span class="latex-arg">denominador</span><span class="text">}</span>
+<span class="latex-cmd">\sqrt</span><span class="text">{</span><span class="latex-arg">x</span><span class="text">}</span>, <span class="latex-cmd">\sqrt</span><span class="text">[</span><span class="latex-opt">3</span><span class="text">]{</span><span class="latex-arg">y</span><span class="text">}</span></pre>
+                        </div>
+                    </div>
+
+                    <h3 class="text-xl font-bold mt-6 mb-2 text-slate-700 dark:text-white">Letras Griegas</h3>
+                    <p>Simplemente escribe el nombre de la letra precedido por una barra invertida.</p>
+                    <div class="bg-gray-50 dark:bg-slate-900 p-4 rounded-lg border border-gray-200 dark:border-slate-700 grid grid-cols-4 gap-2 text-center font-mono text-sm">
+                        <span>\alpha</span>
+                        <span>\beta</span>
+                        <span>\gamma</span>
+                        <span>\delta</span>
+                        <span>\pi</span>
+                        <span>\sigma</span>
+                        <span>\omega</span>
+                        <span>\epsilon</span>
+                    </div>
+                    <p class="text-sm mt-2">Para mayúsculas, inicia con mayúscula: <code>\Gamma</code>, <code>\Delta</code>, <code>\Omega</code>.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="mates-avanzadas" class="tab-content hidden">
+            <div class="bg-white dark:bg-slate-800 rounded-2xl p-8 card-shadow border border-transparent dark:border-slate-700">
+                <h2 class="font-serif text-3xl text-slate-800 dark:text-sky-100 mb-6">Matemáticas Avanzadas con <code>amsmath</code></h2>
+                <div class="prose dark:prose-invert max-w-none text-slate-600 dark:text-gray-300 leading-relaxed space-y-4">
+                    <p>El paquete <code>amsmath</code> es fundamental para cualquier documento científico serio. Mejora la presentación y añade entornos potentes.</p>
+                    <div class="relative group">
+                        <div class="absolute right-2 top-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                            <button onclick="copyToClipboard(this.parentElement.nextElementSibling.innerText)" class="bg-indigo-600 text-white text-xs px-2 py-1 rounded hover:bg-indigo-700">Copiar</button>
+                        </div>
+                        <pre class="latex-block bg-gray-100 dark:bg-slate-950 p-4 rounded-lg border border-gray-200 dark:border-slate-800 text-sm overflow-x-auto"><span class="latex-cmd">\usepackage</span><span class="text">{</span><span class="latex-arg">amsmath</span><span class="text">}</span></pre>
+                    </div>
+
+                    <h3 class="text-xl font-bold mt-6 mb-2 text-slate-700 dark:text-white">Ecuaciones Numeradas y Alineadas</h3>
+                    <p>El entorno <code>equation</code> numera automáticamente la fórmula. El entorno <code>align</code> permite alinear varias ecuaciones (usualmente en el signo <code>=</code>).</p>
+                    
+                    <div class="relative group">
+                        <div class="absolute right-2 top-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                            <button onclick="copyToClipboard(this.parentElement.nextElementSibling.innerText)" class="bg-indigo-600 text-white text-xs px-2 py-1 rounded hover:bg-indigo-700">Copiar</button>
+                        </div>
+                        <pre class="latex-block bg-gray-100 dark:bg-slate-950 p-4 rounded-lg border border-gray-200 dark:border-slate-800 text-sm overflow-x-auto"><span class="latex-comment">% Ecuación simple numerada</span>
+<span class="latex-cmd">\begin</span><span class="text">{</span><span class="latex-arg">equation</span><span class="text">}</span>
+    <span class="latex-math">f(x) = x^2 + 2x + 1</span>
+<span class="latex-cmd">\end</span><span class="text">{</span><span class="latex-arg">equation</span><span class="text">}</span>
+
+<span class="latex-comment">% Ecuaciones alineadas (el & marca el punto de alineación)</span>
+<span class="latex-cmd">\begin</span><span class="text">{</span><span class="latex-arg">align</span><span class="text">}</span>
+    <span class="latex-math">a & = b + c \\</span> <span class="latex-comment">% \\ salta de línea</span>
+    <span class="latex-math">y & = 3x - 5</span>
+<span class="latex-cmd">\end</span><span class="text">{</span><span class="latex-arg">align</span><span class="text">}</span></pre>
+                    </div>
+                    <p>Si no quieres numeración, usa <code>equation*</code> o <code>align*</code>.</p>
+
+                    <h3 class="text-xl font-bold mt-6 mb-2 text-slate-700 dark:text-white">Matrices</h3>
+                    <p><code>amsmath</code> facilita la creación de matrices con diferentes delimitadores.</p>
+                    <div class="relative group">
+                        <div class="absolute right-2 top-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                            <button onclick="copyToClipboard(this.parentElement.nextElementSibling.innerText)" class="bg-indigo-600 text-white text-xs px-2 py-1 rounded hover:bg-indigo-700">Copiar</button>
+                        </div>
+                        <pre class="latex-block bg-gray-100 dark:bg-slate-950 p-4 rounded-lg border border-gray-200 dark:border-slate-800 text-sm overflow-x-auto"><span class="latex-cmd">\begin</span><span class="text">{</span><span class="latex-arg">pmatrix</span><span class="text">}</span> <span class="latex-comment">% ( ) paréntesis</span>
+    <span class="latex-math">1 & 0 \\</span>
+    <span class="latex-math">0 & 1</span>
+<span class="latex-cmd">\end</span><span class="text">{</span><span class="latex-arg">pmatrix</span><span class="text">}</span>
+
+<span class="latex-cmd">\begin</span><span class="text">{</span><span class="latex-arg">bmatrix</span><span class="text">}</span> <span class="latex-comment">% [ ] corchetes</span>
+    <span class="latex-math">a & b \\</span>
+    <span class="latex-math">c & d</span>
+<span class="latex-cmd">\end</span><span class="text">{</span><span class="latex-arg">bmatrix</span><span class="text">}</span></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tablas" class="tab-content hidden">
+            <div class="bg-white dark:bg-slate-800 rounded-2xl p-8 card-shadow border border-transparent dark:border-slate-700">
+                <h2 class="font-serif text-3xl text-slate-800 dark:text-sky-100 mb-6">Tablas: Estructurando Datos</h2>
+                <div class="prose dark:prose-invert max-w-none text-slate-600 dark:text-gray-300 leading-relaxed space-y-4">
+                    <p>Las tablas en LaTeX se crean con el entorno <code>tabular</code>. Aunque pueden parecer intimidantes al principio, siguen una lógica clara.</p>
+                    
+                    <h3 class="text-xl font-bold mt-6 mb-2 text-slate-700 dark:text-white">Sintaxis Básica</h3>
+                    <p><code>\begin{tabular}{especificación_columnas}</code></p>
+                    <ul class="list-disc list-inside space-y-2">
+                        <li><strong>Especificación de columnas:</strong> Define cuántas columnas hay y su alineación.
+                            <ul>
+                                <li><code>l</code>: Alineación izquierda (left).</li>
+                                <li><code>c</code>: Centrada (center).</li>
+                                <li><code>r</code>: Alineación derecha (right).</li>
+                                <li><code>|</code>: Línea vertical entre columnas.</li>
+                            </ul>
+                        </li>
+                        <li><strong>Contenido:</strong>
+                            <ul>
+                                <li><code>&</code>: Separa celdas dentro de una fila.</li>
+                                <li><code>\\</code>: Termina la fila y pasa a la siguiente.</li>
+                                <li><code>\hline</code>: Dibuja una línea horizontal.</li>
+                            </ul>
+                        </li>
+                    </ul>
+
+                    <h3 class="text-xl font-bold mt-6 mb-2 text-slate-700 dark:text-white">Ejemplo de Tabla</h3>
+                    <div class="relative group">
+                        <div class="absolute right-2 top-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                            <button onclick="copyToClipboard(this.parentElement.nextElementSibling.innerText)" class="bg-indigo-600 text-white text-xs px-2 py-1 rounded hover:bg-indigo-700">Copiar</button>
+                        </div>
+                        <pre class="latex-block bg-gray-100 dark:bg-slate-950 p-4 rounded-lg border border-gray-200 dark:border-slate-800 text-sm overflow-x-auto"><span class="latex-cmd">\begin</span><span class="text">{</span><span class="latex-arg">tabular</span><span class="text">}{|</span><span class="latex-opt">l</span><span class="text">|</span><span class="latex-opt">c</span><span class="text">|</span><span class="latex-opt">r</span><span class="text">|}</span>
+    <span class="latex-cmd">\hline</span>
+    <span class="text">Producto & Cantidad & Precio \\</span>
+    <span class="latex-cmd">\hline</span>
+    <span class="text">Manzanas & 5 & 2.50€ \\</span>
+    <span class="text">Naranjas & 10 & 3.00€ \\</span>
+    <span class="latex-cmd">\hline</span>
+<span class="latex-cmd">\end</span><span class="text">{</span><span class="latex-arg">tabular</span><span class="text">}</span></pre>
+                    </div>
+
+                    <h3 class="text-xl font-bold mt-6 mb-2 text-slate-700 dark:text-white">Tablas Flotantes</h3>
+                    <p>Al igual que las figuras, las tablas suelen envolverse en un entorno flotante <code>table</code> para que LaTeX decida la mejor posición, y para añadir título (<code>\caption</code>) y etiqueta (<code>\label</code>).</p>
+                    <div class="code-block-container">
+                        <pre class="latex-block bg-gray-100 dark:bg-slate-950 p-4 rounded-lg border border-gray-200 dark:border-slate-800 text-sm overflow-x-auto"><span class="latex-cmd">\begin</span><span class="text">{</span><span class="latex-arg">table</span><span class="text">}[</span><span class="latex-opt">htbp</span><span class="text">]</span>
+    <span class="latex-cmd">\centering</span>
+    <span class="latex-cmd">\begin</span><span class="text">{</span><span class="latex-arg">tabular</span><span class="text">}...</span><span class="latex-cmd">\end</span><span class="text">{</span><span class="latex-arg">tabular</span><span class="text">}</span>
+    <span class="latex-cmd">\caption</span><span class="text">{</span><span class="latex-arg">Lista de precios.</span><span class="text">}</span>
+    <span class="latex-cmd">\label</span><span class="text">{</span><span class="latex-arg">tab:precios</span><span class="text">}</span>
+<span class="latex-cmd">\end</span><span class="text">{</span><span class="latex-arg">table</span><span class="text">}</span></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="bibliografia" class="tab-content hidden">
+            <div class="bg-white dark:bg-slate-800 rounded-2xl p-8 card-shadow border border-transparent dark:border-slate-700">
+                <h2 class="font-serif text-3xl text-slate-800 dark:text-sky-100 mb-6">Bibliografía y Referencias</h2>
+                <div class="prose dark:prose-invert max-w-none text-slate-600 dark:text-gray-300 leading-relaxed space-y-4">
+                    <p>La gestión de bibliografía es uno de los puntos fuertes de LaTeX. Hoy en día, la herramienta recomendada es <strong>BibLaTeX</strong> junto con el procesador <strong>Biber</strong>.</p>
+
+                    <h3 class="text-xl font-bold mt-6 mb-2 text-slate-700 dark:text-white">1. El Archivo <code>.bib</code></h3>
+                    <p>Tus referencias se guardan en un archivo de texto separado (ej. <code>referencias.bib</code>) con un formato estándar.</p>
+                    <div class="relative group">
+                        <div class="absolute right-2 top-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                            <button onclick="copyToClipboard(this.parentElement.nextElementSibling.innerText)" class="bg-indigo-600 text-white text-xs px-2 py-1 rounded hover:bg-indigo-700">Copiar</button>
+                        </div>
+                        <pre class="latex-block bg-gray-100 dark:bg-slate-950 p-4 rounded-lg border border-gray-200 dark:border-slate-800 text-sm overflow-x-auto"><span class="latex-cmd">@book</span><span class="text">{</span><span class="latex-arg">latexcompanion</span><span class="text">,</span>
+    <span class="text">author    = "Michel Goossens and Frank Mittelbach",</span>
+    <span class="text">title     = "The LaTeX Companion",</span>
+    <span class="text">year      = "1993",</span>
+    <span class="text">publisher = "Addison-Wesley"</span>
+<span class="text">}</span></pre>
+                    </div>
+
+                    <h3 class="text-xl font-bold mt-6 mb-2 text-slate-700 dark:text-white">2. Configuración en el <code>.tex</code></h3>
+                    <div class="relative group">
+                        <div class="absolute right-2 top-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                            <button onclick="copyToClipboard(this.parentElement.nextElementSibling.innerText)" class="bg-indigo-600 text-white text-xs px-2 py-1 rounded hover:bg-indigo-700">Copiar</button>
+                        </div>
+                        <pre class="latex-block bg-gray-100 dark:bg-slate-950 p-4 rounded-lg border border-gray-200 dark:border-slate-800 text-sm overflow-x-auto"><span class="latex-comment">% En el preámbulo</span>
+<span class="latex-cmd">\usepackage</span><span class="text">[</span><span class="latex-opt">style=apa, backend=biber</span><span class="text">]{</span><span class="latex-arg">biblatex</span><span class="text">}</span>
+<span class="latex-cmd">\addbibresource</span><span class="text">{</span><span class="latex-arg">referencias.bib</span><span class="text">}</span>
+
+<span class="latex-comment">% En el cuerpo del documento</span>
+<span class="text">Como dice Goossens </span><span class="latex-cmd">\cite</span><span class="text">{</span><span class="latex-arg">latexcompanion</span><span class="text">}, LaTeX es genial.</span>
+
+<span class="latex-cmd">\printbibliography</span></pre>
+                    </div>
+                    <ul class="list-disc list-inside space-y-2">
+                        <li><code>style=apa</code>: Define el estilo de cita (APA, IEEE, Numeric, etc.).</li>
+                        <li><code>\cite{clave}</code>: Inserta la cita en el texto.</li>
+                        <li><code>\printbibliography</code>: Imprime la lista completa de referencias citadas.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="colores" class="tab-content hidden">
+            <div class="bg-white dark:bg-slate-800 rounded-2xl p-8 card-shadow border border-transparent dark:border-slate-700">
+                <h2 class="font-serif text-3xl text-slate-800 dark:text-sky-100 mb-6">Colores con <code>xcolor</code></h2>
+                <div class="prose dark:prose-invert max-w-none text-slate-600 dark:text-gray-300 leading-relaxed space-y-4">
+                    <p>Para dar vida y énfasis a tus documentos, el paquete <code>xcolor</code> es la herramienta estándar. Permite no solo usar colores, sino mezclarlos y definir nuevos.</p>
+                    
+                    <h3 class="text-xl font-bold mt-6 mb-2 text-slate-700 dark:text-white">Carga del Paquete</h3>
+                    <div class="relative group">
+                        <button onclick="copyToClipboard(this.parentElement.nextElementSibling.innerText)" class="absolute right-2 top-2 bg-indigo-600 text-white text-xs px-2 py-1 rounded hover:bg-indigo-700 opacity-0 group-hover:opacity-100 transition-opacity">Copiar</button>
+                        <pre class="latex-block bg-gray-100 dark:bg-slate-950 p-4 rounded-lg border border-gray-200 dark:border-slate-800 text-sm overflow-x-auto"><span class="latex-cmd">\usepackage</span><span class="text">[</span><span class="latex-opt">dvipsnames</span><span class="text">]{</span><span class="latex-arg">xcolor</span><span class="text">}</span> 
+<span class="latex-comment">% 'dvipsnames' carga una lista extendida de colores con nombre (RoyalBlue, OliveGreen, etc.)</span></pre>
+                    </div>
+
+                    <h3 class="text-xl font-bold mt-6 mb-2 text-slate-700 dark:text-white">Comandos Básicos</h3>
+                    <ul class="list-disc list-inside space-y-2">
+                        <li><code>\textcolor{nombre}{texto}</code>: Cambia el color solo del argumento.
+                            <br><span class="text-sm bg-gray-100 dark:bg-slate-900 px-1 rounded">Ej: <code>\textcolor{red}{Importante}</code></span></li>
+                        <li><code>\color{nombre}</code>: Cambia el color del texto a partir de ese punto (hasta que termine el grupo o entorno).
+                            <br><span class="text-sm bg-gray-100 dark:bg-slate-900 px-1 rounded">Ej: <code>{\color{blue} Todo esto es azul}</code></span></li>
+                        <li><code>\pagecolor{nombre}</code>: Cambia el color de fondo de toda la página.</li>
+                        <li><code>\colorbox{fondo}{texto}</code>: Crea una caja con color de fondo (como un resaltador).
+                            <br><span class="text-sm bg-gray-100 dark:bg-slate-900 px-1 rounded">Ej: <code>\colorbox{yellow}{Resaltado}</code></span></li>
+                    </ul>
+
+                    <h3 class="text-xl font-bold mt-6 mb-2 text-slate-700 dark:text-white">Definir Nuevos Colores</h3>
+                    <p>Puedes crear tus propios colores usando diferentes modelos (RGB, HTML, CMYK).</p>
+                    <div class="relative group">
+                        <button onclick="copyToClipboard(this.parentElement.nextElementSibling.innerText)" class="absolute right-2 top-2 bg-indigo-600 text-white text-xs px-2 py-1 rounded hover:bg-indigo-700 opacity-0 group-hover:opacity-100 transition-opacity">Copiar</button>
+                        <pre class="latex-block bg-gray-100 dark:bg-slate-950 p-4 rounded-lg border border-gray-200 dark:border-slate-800 text-sm overflow-x-auto"><span class="latex-comment">% Definición por RGB (0-255)</span>
+<span class="latex-cmd">\definecolor</span><span class="text">{</span><span class="latex-arg">miAzul</span><span class="text">}{</span><span class="latex-arg">RGB</span><span class="text">}{</span><span class="latex-arg">0, 100, 200</span><span class="text">}</span>
+
+<span class="latex-comment">% Definición por código Hexadecimal (HTML)</span>
+<span class="latex-cmd">\definecolor</span><span class="text">{</span><span class="latex-arg">naranjaWeb</span><span class="text">}{</span><span class="latex-arg">HTML</span><span class="text">}{</span><span class="latex-arg">FF5733</span><span class="text">}</span>
+
+<span class="latex-comment">% Mezcla de colores (40% rojo, 60% blanco)</span>
+<span class="latex-cmd">\color</span><span class="text">{</span><span class="latex-arg">red!40</span><span class="text">}</span> 
+<span class="latex-comment">% Mezcla de dos colores (30% azul, 70% verde)</span>
+<span class="latex-cmd">\color</span><span class="text">{</span><span class="latex-arg">blue!30!green</span><span class="text">}</span></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="comandos" class="tab-content hidden">
+            <div class="bg-white dark:bg-slate-800 rounded-2xl p-8 card-shadow border border-transparent dark:border-slate-700">
+                <h2 class="font-serif text-3xl text-slate-800 dark:text-sky-100 mb-6">Personalización: Comandos y Entornos</h2>
+                <div class="prose dark:prose-invert max-w-none text-slate-600 dark:text-gray-300 leading-relaxed space-y-4">
+                    <p>Una de las mayores potencias de LaTeX es la capacidad de crear tus propias macros. Esto asegura consistencia (si cambias la definición, cambia en todo el documento) y ahorra escritura.</p>
+
+                    <h3 class="text-xl font-bold mt-6 mb-2 text-slate-700 dark:text-white"><code>\newcommand</code>: Creando Macros</h3>
+                    <p>Se utiliza para definir nuevos comandos. Normalmente se colocan en el preámbulo.</p>
+                    <div class="bg-indigo-50 dark:bg-slate-700/50 p-4 rounded-lg border-l-4 border-indigo-500 mb-4">
+                        <p class="text-sm font-mono">\newcommand{\nombre}[argumentos]{definición}</p>
+                    </div>
+                    
+                    <div class="relative group">
+                        <button onclick="copyToClipboard(this.parentElement.nextElementSibling.innerText)" class="absolute right-2 top-2 bg-indigo-600 text-white text-xs px-2 py-1 rounded hover:bg-indigo-700 opacity-0 group-hover:opacity-100 transition-opacity">Copiar</button>
+                        <pre class="latex-block bg-gray-100 dark:bg-slate-950 p-4 rounded-lg border border-gray-200 dark:border-slate-800 text-sm overflow-x-auto"><span class="latex-comment">% 1. Comando simple (reemplazo de texto)</span>
+<span class="latex-cmd">\newcommand</span><span class="text">{</span><span class="latex-cmd">\email</span><span class="text">}{</span>contacto@midominio.com<span class="text">}</span>
+<span class="latex-comment">% Uso: Escríbeme a \email.</span>
+
+<span class="latex-comment">% 2. Comando con un argumento ([1])</span>
+<span class="latex-comment">% #1 representa el primer argumento</span>
+<span class="latex-cmd">\newcommand</span><span class="text">{</span><span class="latex-cmd">\importante</span><span class="text">}[</span><span class="latex-opt">1</span><span class="text">]{</span><span class="latex-cmd">\textbf</span><span class="text">{</span><span class="latex-cmd">\textcolor</span><span class="text">{</span><span class="latex-arg">red</span><span class="text">}{</span>#1<span class="text">}}}</span>
+<span class="latex-comment">% Uso: Esto es \importante{crucial}.</span></pre>
+                    </div>
+
+                    <h3 class="text-xl font-bold mt-6 mb-2 text-slate-700 dark:text-white"><code>\newenvironment</code>: Creando Entornos</h3>
+                    <p>Permite definir bloques con un comportamiento específico al inicio y al final.</p>
+                    <div class="bg-indigo-50 dark:bg-slate-700/50 p-4 rounded-lg border-l-4 border-indigo-500 mb-4">
+                        <p class="text-sm font-mono">\newenvironment{nombre}{código inicial}{código final}</p>
+                    </div>
+
+                    <div class="relative group">
+                        <button onclick="copyToClipboard(this.parentElement.nextElementSibling.innerText)" class="absolute right-2 top-2 bg-indigo-600 text-white text-xs px-2 py-1 rounded hover:bg-indigo-700 opacity-0 group-hover:opacity-100 transition-opacity">Copiar</button>
+                        <pre class="latex-block bg-gray-100 dark:bg-slate-950 p-4 rounded-lg border border-gray-200 dark:border-slate-800 text-sm overflow-x-auto"><span class="latex-cmd">\newenvironment</span><span class="text">{</span><span class="latex-arg">resumen</span><span class="text">}</span>
+    <span class="text">{</span><span class="latex-cmd">\begin</span><span class="text">{</span><span class="latex-arg">center</span><span class="text">}</span><span class="latex-cmd">\bfseries</span> Resumen<span class="latex-cmd">\end</span><span class="text">{</span><span class="latex-arg">center</span><span class="text">}</span><span class="latex-cmd">\itshape</span><span class="text">}</span> <span class="latex-comment">% Inicio</span>
+    <span class="text">{</span><span class="latex-cmd">\par\vspace</span><span class="text">{</span><span class="latex-arg">1em</span><span class="text">}}</span> <span class="latex-comment">% Final</span>
+
+<span class="latex-comment">% Uso:</span>
+<span class="latex-cmd">\begin</span><span class="text">{</span><span class="latex-arg">resumen</span><span class="text">}</span>
+    Este texto aparecerá en cursiva con el título "Resumen" en negrita y centrado arriba.
+<span class="latex-cmd">\end</span><span class="text">{</span><span class="latex-arg">resumen</span><span class="text">}</span></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="xelatex" class="tab-content hidden">
+            <div class="bg-white dark:bg-slate-800 rounded-2xl p-8 card-shadow border border-transparent dark:border-slate-700">
+                <h2 class="font-serif text-3xl text-slate-800 dark:text-sky-100 mb-6">XeLaTeX y Fuentes del Sistema</h2>
+                <div class="prose dark:prose-invert max-w-none text-slate-600 dark:text-gray-300 leading-relaxed space-y-4">
+                    <p>Aunque <code>pdflatex</code> es el compilador tradicional, tiene limitaciones con las fuentes. <strong>XeLaTeX</strong> es un motor moderno que soporta Unicode nativo y permite usar <strong>cualquier fuente instalada en tu sistema operativo</strong> (<code>.ttf</code>, <code>.otf</code>) sin configuraciones complejas.</p>
+                    
+                    <div class="bg-amber-50 dark:bg-amber-900/30 p-4 rounded-lg border-l-4 border-amber-500 mb-4">
+                        <p class="text-amber-800 dark:text-amber-200 font-medium text-sm">⚠️ Importante: Debes configurar tu editor (Overleaf, TexStudio, VS Code) para compilar usando <strong>XeLaTeX</strong> en lugar de pdfLaTeX. Además, con XeLaTeX no necesitas el paquete <code>inputenc</code>.</p>
+                    </div>
+
+                    <h3 class="text-xl font-bold mt-6 mb-2 text-slate-700 dark:text-white">El Paquete <code>fontspec</code></h3>
+                    <p>Es la herramienta principal para gestionar fuentes en XeLaTeX.</p>
+                    
+                    <div class="relative group">
+                        <button onclick="copyToClipboard(this.parentElement.nextElementSibling.innerText)" class="absolute right-2 top-2 bg-indigo-600 text-white text-xs px-2 py-1 rounded hover:bg-indigo-700 opacity-0 group-hover:opacity-100 transition-opacity">Copiar</button>
+                        <pre class="latex-block bg-gray-100 dark:bg-slate-950 p-4 rounded-lg border border-gray-200 dark:border-slate-800 text-sm overflow-x-auto"><span class="latex-cmd">\documentclass</span><span class="text">{</span><span class="latex-arg">article</span><span class="text">}</span>
+<span class="latex-cmd">\usepackage</span><span class="text">{</span><span class="latex-arg">fontspec</span><span class="text">}</span>
+
+<span class="latex-comment">% Establecer la fuente principal del documento</span>
+<span class="latex-cmd">\setmainfont</span><span class="text">{</span><span class="latex-arg">Arial</span><span class="text">}</span> 
+<span class="latex-comment">% O una fuente específica por nombre de archivo:</span>
+<span class="latex-comment">% \setmainfont{OpenSans-Regular.ttf}[BoldFont=OpenSans-Bold.ttf, ItalicFont=OpenSans-Italic.ttf]</span>
+
+<span class="latex-comment">% Definir fuentes secundarias para uso puntual</span>
+<span class="latex-cmd">\newfontfamily\miFuenteMono</span><span class="text">{</span><span class="latex-arg">Courier New</span><span class="text">}</span>
+
+<span class="latex-cmd">\begin</span><span class="text">{</span><span class="latex-arg">document</span><span class="text">}</span>
+    Este texto usa la fuente principal (Arial).
+    
+    <span class="text">{</span><span class="latex-cmd">\miFuenteMono</span> Este texto usa Courier New.<span class="text">}</span>
+<span class="latex-cmd">\end</span><span class="text">{</span><span class="latex-arg">document</span><span class="text">}</span></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="clases" class="tab-content hidden">
+            <div class="bg-white dark:bg-slate-800 rounded-2xl p-8 card-shadow border border-transparent dark:border-slate-700">
+                <h2 class="font-serif text-3xl text-slate-800 dark:text-sky-100 mb-6">Crear tu Propia Clase (<code>.cls</code>)</h2>
+                <div class="prose dark:prose-invert max-w-none text-slate-600 dark:text-gray-300 leading-relaxed space-y-4">
+                    <p>Cuando te encuentras copiando y pegando el mismo preámbulo largo en cada documento, es hora de crear tu propia clase. Un archivo <code>.cls</code> encapsula el diseño y la estructura, dejando el archivo <code>.tex</code> limpio solo para el contenido.</p>
+
+                    <h3 class="text-xl font-bold mt-6 mb-2 text-slate-700 dark:text-white">Paso a Paso</h3>
+                    <ol class="list-decimal list-inside space-y-2">
+                        <li>Crea un archivo nuevo con extensión <code>.cls</code> (ej: <code>mi-articulo.cls</code>).</li>
+                        <li>Declara la versión de LaTeX y el nombre de la clase.</li>
+                        <li>Carga una clase base (como <code>article</code>) sobre la que construirás.</li>
+                        <li>Añade tus paquetes y configuraciones (usa <code>\RequirePackage</code> en lugar de <code>\usepackage</code>).</li>
+                    </ol>
+
+                    <h3 class="text-xl font-bold mt-6 mb-2 text-slate-700 dark:text-white">Ejemplo: <code>mi-articulo.cls</code></h3>
+                    <div class="relative group">
+                        <button onclick="copyToClipboard(this.parentElement.nextElementSibling.innerText)" class="absolute right-2 top-2 bg-indigo-600 text-white text-xs px-2 py-1 rounded hover:bg-indigo-700 opacity-0 group-hover:opacity-100 transition-opacity">Copiar</button>
+                        <pre class="latex-block bg-gray-100 dark:bg-slate-950 p-4 rounded-lg border border-gray-200 dark:border-slate-800 text-sm overflow-x-auto"><span class="latex-cmd">\NeedsTeXFormat</span><span class="text">{</span><span class="latex-arg">LaTeX2e</span><span class="text">}</span>
+<span class="latex-cmd">\ProvidesClass</span><span class="text">{</span><span class="latex-arg">mi-articulo</span><span class="text">}[2025/01/01 Clase personalizada OTEA]</span>
+
+<span class="latex-comment">% 1. Cargar clase base con opciones por defecto</span>
+<span class="latex-cmd">\LoadClass</span><span class="text">[</span><span class="latex-opt">12pt, a4paper</span><span class="text">]{</span><span class="latex-arg">article</span><span class="text">}</span>
+
+<span class="latex-comment">% 2. Paquetes obligatorios</span>
+<span class="latex-cmd">\RequirePackage</span><span class="text">[</span><span class="latex-opt">utf8</span><span class="text">]{</span><span class="latex-arg">inputenc</span><span class="text">}</span>
+<span class="latex-cmd">\RequirePackage</span><span class="text">[</span><span class="latex-opt">spanish</span><span class="text">]{</span><span class="latex-arg">babel</span><span class="text">}</span>
+<span class="latex-cmd">\RequirePackage</span><span class="text">{</span><span class="latex-arg">geometry</span><span class="text">}</span>
+<span class="latex-cmd">\RequirePackage</span><span class="text">{</span><span class="latex-arg">xcolor</span><span class="text">}</span>
+
+<span class="latex-comment">% 3. Configuración de diseño</span>
+<span class="latex-cmd">\geometry</span><span class="text">{</span><span class="latex-opt">left=2.5cm, right=2.5cm, top=3cm, bottom=3cm</span><span class="text">}</span>
+<span class="latex-cmd">\definecolor</span><span class="text">{</span><span class="latex-arg">colorTitulo</span><span class="text">}{</span><span class="latex-arg">RGB</span><span class="text">}{</span><span class="latex-arg">0, 50, 150</span><span class="text">}</span>
+
+<span class="latex-comment">% 4. Comandos personalizados de la clase</span>
+<span class="latex-cmd">\newcommand</span><span class="text">{</span><span class="latex-cmd">\tituloBonito</span><span class="text">}[</span><span class="latex-opt">1</span><span class="text">]{</span>
+    <span class="latex-cmd">\begin</span><span class="text">{</span><span class="latex-arg">center</span><span class="text">}</span>
+        <span class="latex-cmd">\Huge\bfseries\color</span><span class="text">{</span><span class="latex-arg">colorTitulo</span><span class="text">}</span> #1 <span class="latex-cmd">\par</span>
+        <span class="latex-cmd">\vspace</span><span class="text">{</span><span class="latex-arg">1em</span><span class="text">}</span>
+        <span class="latex-cmd">\rule</span><span class="text">{</span><span class="latex-arg">\textwidth</span><span class="text">}{</span><span class="latex-arg">1pt</span><span class="text">}</span>
+    <span class="latex-cmd">\end</span><span class="text">{</span><span class="latex-arg">center</span><span class="text">}</span>
+<span class="text">}</span></pre>
+                    </div>
+
+                    <h3 class="text-xl font-bold mt-6 mb-2 text-slate-700 dark:text-white">Uso en el Documento (<code>main.tex</code>)</h3>
+                    <div class="relative group">
+                        <button onclick="copyToClipboard(this.parentElement.nextElementSibling.innerText)" class="absolute right-2 top-2 bg-indigo-600 text-white text-xs px-2 py-1 rounded hover:bg-indigo-700 opacity-0 group-hover:opacity-100 transition-opacity">Copiar</button>
+                        <pre class="latex-block bg-gray-100 dark:bg-slate-950 p-4 rounded-lg border border-gray-200 dark:border-slate-800 text-sm overflow-x-auto"><span class="latex-cmd">\documentclass</span><span class="text">{</span><span class="latex-arg">mi-articulo</span><span class="text">}</span>
+
+<span class="latex-cmd">\begin</span><span class="text">{</span><span class="latex-arg">document</span><span class="text">}</span>
+    <span class="latex-cmd">\tituloBonito</span><span class="text">{</span>Mi Primer Documento Personalizado<span class="text">}</span>
+    
+    Este documento usa mi propia clase. Los márgenes y colores ya están definidos.
+<span class="latex-cmd">\end</span><span class="text">{</span><span class="latex-arg">document</span><span class="text">}</span></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="text-center p-6 mt-8 border-t border-gray-200 dark:border-gray-800">
+        <p class="text-sm text-slate-500 dark:text-gray-400">&copy; 2026 Oficina de Software Libre, Universidad Complutense de Madrid.</p>
+        <p class="text-xs text-slate-400 dark:text-gray-500 mt-1">Extracto del libro "Documentación Inclusiva con LaTeX".</p>
+    </footer>
+
+    <script>
+        function setTheme(themeName) {
+            const html = document.documentElement;
+            html.classList.remove('dark', 'theme-eclipse');
+            
+            if (themeName === 'dark') {
+                html.classList.add('dark');
+            } else if (themeName === 'eclipse') {
+                html.classList.add('theme-eclipse'); 
+            } else {
+                html.classList.add('light'); 
+            }
+        }
+        
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(tabId).classList.remove('hidden');
+            
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-indigo-600', 'text-white', 'shadow-md', 'dark:bg-sky-600');
+                btn.classList.add('text-slate-600', 'hover:bg-gray-200', 'dark:text-gray-300');
+            });
+            
+            const activeBtn = document.querySelector(`button[onclick="switchTab('${tabId}')"]`);
+            if (activeBtn) {
+                activeBtn.classList.remove('text-slate-600', 'hover:bg-gray-200', 'dark:text-gray-300');
+                activeBtn.classList.add('bg-indigo-600', 'text-white', 'shadow-md', 'dark:bg-sky-600');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                alert("¡Código copiado al portapapeles!");
+            }).catch(err => {
+                console.error('Error al copiar: ', err);
+            });
+        }
+
+        setTheme('light');
+        switchTab('listas'); 
+    </script>
+</body>
+</html>

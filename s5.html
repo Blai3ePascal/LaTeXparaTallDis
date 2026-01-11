@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="es" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curso de LaTeX - Sesión 3</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Merriweather:ital,wght@0,300;0,700;1,300&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Merriweather', 'serif'],
+                    },
+                    colors: {
+                        pastel: {
+                            bg: '#fffbf0', 
+                            card: '#ffffff',
+                            primary: '#4f46e5',
+                            secondary: '#db2777', 
+                            text: '#1e293b', 
+                            accent: '#fef3c7' 
+                        },
+                        dark: {
+                            bg: '#0f172a',
+                            card: '#1e293b', 
+                            primary: '#38bdf8',
+                            secondary: '#818cf8', 
+                            text: '#f1f5f9'
+                        },
+                        eclipse: {
+                            bg: '#e5e5e5',
+                            card: '#ffffff',
+                            primary: '#171717', 
+                            secondary: '#525252', 
+                            text: '#000000'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body, div, p, h1, h2, h3, button, input, section, select, textarea, span, li, table, th, td {
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .theme-eclipse { filter: grayscale(100%); }
+        
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        .light .card-shadow {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        kbd {
+            display: inline-block;
+            padding: 0.1em 0.4em;
+            font-size: 0.85em;
+            font-weight: 700;
+            line-height: 1;
+            color: var(--tw-prose-code);
+            white-space: nowrap;
+            vertical-align: middle;
+            background-color: #f3f4f6;
+            border: 1px solid #e5e7eb;
+            border-radius: 4px;
+            box-shadow: 0 1px 1px rgba(0,0,0,0.1);
+        }
+        .dark kbd {
+            background-color: #374151;
+            border-color: #4b5563;
+            color: #e5e7eb;
+        }
+
+        code {
+            font-family: 'Courier New', Courier, monospace;
+            background-color: rgba(99, 102, 241, 0.1);
+            color: #4f46e5;
+            padding: 0.1rem 0.3rem;
+            border-radius: 0.25rem;
+        }
+        .dark code {
+            background-color: rgba(56, 189, 248, 0.1);
+            color: #38bdf8;
+        }
+
+        .latex-block {
+            font-family: 'Courier New', Courier, monospace;
+            overflow-x: auto;
+            white-space: pre;
+        }
+        .latex-cmd { color: #d946ef; font-weight: bold; } 
+        .dark .latex-cmd { color: #e879f9; }
+        .latex-arg { color: #3b82f6; } 
+        .dark .latex-arg { color: #60a5fa; }
+        .latex-opt { color: #10b981; } 
+        .dark .latex-opt { color: #34d399; }
+        .latex-math { color: #f59e0b; } 
+        .dark .latex-math { color: #fbbf24; }
+    </style>
+</head>
+<body class="bg-pastel-bg text-pastel-text transition-colors duration-300 min-h-screen flex flex-col">
+
+    <header class="sticky top-0 z-50 backdrop-blur-md bg-white/80 dark:bg-slate-900/90 border-b border-gray-200 dark:border-gray-700 shadow-sm transition-all">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center gap-4">
+            <div class="flex items-center gap-3 flex-1 min-w-0">
+                <div class="bg-indigo-100 dark:bg-slate-700 p-2 rounded-lg flex-shrink-0">
+                    <i class="ph-fill ph-universal-access text-2xl text-indigo-600 dark:text-sky-400"></i>
+                </div>
+                <div class="flex flex-col min-w-0">
+                    <h1 class="font-serif font-bold text-sm md:text-lg leading-tight truncate md:text-wrap md:leading-snug text-slate-800 dark:text-white">
+                        Curso de LaTeX - Sesión 3
+                    </h1>
+                    <p class="text-[10px] md:text-xs text-slate-500 dark:text-gray-400 font-medium truncate md:text-wrap leading-tight">
+                        Documentación inclusiva y PDF accesible (PDF/UA)
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex bg-gray-100 dark:bg-slate-800 rounded-full p-1 shadow-inner flex-shrink-0">
+                <button onclick="setTheme('light')" class="p-2 rounded-full hover:bg-white dark:hover:bg-slate-700 transition-all text-amber-600" title="Modo Día (Claro)">
+                    <i class="ph-fill ph-sun"></i>
+                </button>
+                <button onclick="setTheme('dark')" class="p-2 rounded-full hover:bg-white dark:hover:bg-slate-700 transition-all text-slate-400 dark:text-sky-300" title="Modo Noche">
+                    <i class="ph-fill ph-moon-stars"></i>
+                </button>
+                <button onclick="setTheme('eclipse')" class="p-2 rounded-full hover:bg-white dark:hover:bg-slate-700 transition-all text-gray-600" title="Modo Eclipse (Alto Contraste)">
+                    <i class="ph-fill ph-circle-half"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <nav class="container mx-auto px-4 mt-6 overflow-x-auto no-scrollbar">
+        <div class="flex space-x-2 min-w-max pb-2">
+            <button onclick="switchTab('intro')" class="nav-btn active flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-all bg-indigo-600 text-white shadow-md dark:bg-sky-600 dark:text-white border border-transparent">
+                <i class="ph ph-info"></i> Introducción
+            </button>
+            <button onclick="switchTab('paquetes-acc')" class="nav-btn flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-all hover:bg-gray-200 text-slate-600 dark:text-gray-300 dark:hover:bg-slate-800 border border-transparent">
+                <i class="ph ph-package"></i> Paquetes clave
+            </button>
+            <button onclick="switchTab('texto-alt')" class="nav-btn flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-all hover:bg-gray-200 text-slate-600 dark:text-gray-300 dark:hover:bg-slate-800 border border-transparent">
+                <i class="ph ph-image"></i> Texto alternativo
+            </button>
+            <button onclick="switchTab('mates-acc')" class="nav-btn flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-all hover:bg-gray-200 text-slate-600 dark:text-gray-300 dark:hover:bg-slate-800 border border-transparent">
+                <i class="ph ph-function"></i> Mates accesibles
+            </button>
+            <button onclick="switchTab('idiomas')" class="nav-btn flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-all hover:bg-gray-200 text-slate-600 dark:text-gray-300 dark:hover:bg-slate-800 border border-transparent">
+                <i class="ph ph-translate"></i> Idiomas
+            </button>
+            <button onclick="switchTab('validacion')" class="nav-btn flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-all hover:bg-gray-200 text-slate-600 dark:text-gray-300 dark:hover:bg-slate-800 border border-transparent">
+                <i class="ph ph-check-circle"></i> Validación
+            </button>
+            <button onclick="switchTab('patologias')" class="nav-btn flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-all hover:bg-gray-200 text-slate-600 dark:text-gray-300 dark:hover:bg-slate-800 border border-transparent">
+                <i class="ph ph-brain"></i> Adaptaciones (Dislexia, TDAH, TEA)
+            </button>
+            <button onclick="switchTab('formatos')" class="nav-btn flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-all hover:bg-gray-200 text-slate-600 dark:text-gray-300 dark:hover:bg-slate-800 border border-transparent">
+                <i class="ph ph-file-text"></i> Formatos y tamaños
+            </button>
+            <button onclick="switchTab('casos')" class="nav-btn flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-all hover:bg-gray-200 text-slate-600 dark:text-gray-300 dark:hover:bg-slate-800 border border-transparent">
+                <i class="ph ph-folder-open"></i> Casos prácticos
+            </button>
+        </div>
+    </nav>
+
+    <main class="container mx-auto px-4 py-8 flex-grow max-w-5xl">
+        
+        <section id="intro" class="tab-content block animate-fade-in">
+            <div class="bg-white dark:bg-slate-800 rounded-2xl p-8 card-shadow border border-transparent dark:border-slate-700">
+                <h2 class="font-serif text-3xl text-slate-800 dark:text-sky-100 mb-6">El reto del documento digital</h2>
+                <div class="prose dark:prose-invert max-w-none text-slate-600 dark:text-gray-300 leading-relaxed space-y-4">
+                    <p>Crear un documento PDF no es el final del camino. Para que sea realmente útil, debe ser accesible para todos, incluyendo personas ciegas que usan lectores de pantalla, personas con baja visión que necesitan alto contraste o reformateo, y personas con dificultades cognitivas.</p>
+                    <p>Un PDF ``normal'' a menudo es invisible para un lector de pantalla si no está <strong>etiquetado (tagged)</strong>. Las etiquetas le dicen al software qué es cada cosa: ``esto es un título'', ``esto es una lista'', ``esto es una celda de tabla''. Sin ellas, el lector solo ve una ``sopa de letras'' sin orden ni sentido.</p>
+                    
+                    <div class="bg-indigo-50 dark:bg-slate-700/50 p-6 rounded-xl border border-indigo-100 dark:border-slate-600 my-6">
+                        <h3 class="font-bold text-indigo-800 dark:text-indigo-200 mb-2">¿Qué logramos con LaTeX accesible?</h3>
+                        <ul class="list-disc list-inside space-y-2">
+                            <li><strong>PDF Etiquetado (Tagged PDF):</strong> Estructura semántica interna (títulos, párrafos, listas).</li>
+                            <li><strong>Navegación:</strong> Marcadores y enlaces que funcionan correctamente.</li>
+                            <li><strong>Texto Alternativo:</strong> Descripciones invisibles para imágenes y gráficos.</li>
+                            <li><strong>Metadatos:</strong> Título del documento e idioma definidos correctamente para que el sintetizador de voz sepa cómo pronunciar.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="paquetes-acc" class="tab-content hidden">
+            <div class="bg-white dark:bg-slate-800 rounded-2xl p-8 card-shadow border border-transparent dark:border-slate-700">
+                <h2 class="font-serif text-3xl text-slate-800 dark:text-sky-100 mb-6">Paquetes para la accesibilidad</h2>
+                <div class="prose dark:prose-invert max-w-none text-slate-600 dark:text-gray-300 leading-relaxed space-y-4">
+                    <p>La comunidad de LaTeX ha desarrollado herramientas específicas para generar PDFs accesibles. El estándar actual se mueve hacia el uso del paquete <code>accessibility</code> o, más modernamente, soluciones integradas en el kernel de LaTeX mediante <code>tagpdf</code> (aún experimental pero potente).</p>
+
+                    <h3 class="text-xl font-bold mt-6 mb-2 text-slate-700 dark:text-white">1. El paquete <code>hyperref</code></h3>
+                    <p>Esencial para la navegación. Crea enlaces internos, marcadores en el PDF y permite añadir metadatos.</p>
+                    <div class="relative group">
+                        <button onclick="copyToClipboard(this.parentElement.nextElementSibling.innerText)" class="absolute right-2 top-2 bg-indigo-600 text-white text-xs px-2 py-1 rounded hover:bg-indigo-700 opacity-0 group-hover:opacity-100 transition-opacity">Copiar</button>
+                        <pre class="latex-block bg-gray-100 dark:bg-slate-950 p-4 rounded-lg border border-gray-200 dark:border-slate-800 text-sm overflow-x-auto"><span class="latex-cmd">\usepackage</span><span class="text">[</span><span class="latex-opt">
+    pdftitle={Título del Documento},
+    pdfauthor={Nombre del Autor},
+    pdfdisplaydoctitle=true, 
+    pdfstartview=FitH,
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue
+</span><span class="text">]{</span><span class="latex-arg">hyperref</span><span class="text">}</span></pre>
+                    </div>
+
+                    <h3 class="text-xl font-bold mt-6 mb-2 text-slate-700 dark:text-white">2. Paquetes de etiquetado</h3>
+                    <p>Existen varias opciones para añadir la capa de etiquetas (tags) al PDF. Una de las más usadas actualmente para PDFs sencillos es <code>accessibility</code>.</p>
+                    <div class="bg-amber-50 dark:bg-amber-900/30 p-4 rounded-lg border-l-4 border-amber-500 mb-4">
+                        <p class="text-amber-800 dark:text-amber-200 font-medium text-sm">Nota: Generar un PDF/UA (Universal Accessibility) perfecto desde LaTeX sigue siendo un reto técnico, pero estos paquetes nos acercan mucho.</p>
+                    </div>
+                    <div class="relative group">
+                        <button onclick="copyToClipboard(this.parentElement.nextElementSibling.innerText)" class="absolute right-2 top-2 bg-indigo-600 text-white text-xs px-2 py-1 rounded hover:bg-indigo-700 opacity-0 group-hover:opacity-100 transition-opacity">Copiar</button>
+                        <pre class="latex-block bg-gray-100 dark:bg-slate-950 p-4 rounded-lg border border-gray-200 dark:border-slate-800 text-sm overflow-x-auto"><span class="latex-cmd">\usepackage</span><span class="text">[</span><span class="latex-opt">tagged, highstructure</span><span class="text">]{</span><span class="latex-arg">accessibility</span><span class="text">}</span></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="texto-alt" class="tab-content hidden">
+            <div class="bg-white dark:bg-slate-800 rounded-2xl p-8 card-shadow border border-transparent dark:border-slate-700">
+                <h2 class="font-serif text-3xl text-slate-800 dark:text-sky-100 mb-6">Texto alternativo (Alt Text)</h2>
+                <div class="prose dark:prose-invert max-w-none text-slate-600 dark:text-gray-300 leading-relaxed space-y-4">
+                    <p>Las imágenes son invisibles para un lector de pantalla a menos que tengan una descripción textual. En HTML usamos el atributo <code>alt</code>. En LaTeX, necesitamos métodos específicos.</p>
+
+                    <h3 class="text-xl font-bold mt-6 mb-2 text-slate-700 dark:text-white">Usando <code>pdfcomment</code> (Método Básico)</h3>
+                    <p>Una forma de añadir una descripción invisible es usar tooltips o comentarios PDF asociados a la imagen.</p>
+                    <div class="relative group">
+                        <button onclick="copyToClipboard(this.parentElement.nextElementSibling.innerText)" class="absolute right-2 top-2 bg-indigo-600 text-white text-xs px-2 py-1 rounded hover:bg-indigo-700 opacity-0 group-hover:opacity-100 transition-opacity">Copiar</button>
+                        <pre class="latex-block bg-gray-100 dark:bg-slate-950 p-4 rounded-lg border border-gray-200 dark:border-slate-800 text-sm overflow-x-auto"><span class="latex-cmd">\usepackage</span><span class="text">{</span><span class="latex-arg">pdfcomment</span><span class="text">}</span>
+
+<span class="latex-cmd">\pdftooltip</span><span class="text">{</span>
+    <span class="latex-cmd">\includegraphics</span><span class="text">[</span><span class="latex-opt">width=0.5\textwidth</span><span class="text">]{</span><span class="latex-arg">grafico.png</span><span class="text">}</span>
+<span class="text">}{</span><span class="latex-arg">Gráfico de barras mostrando el incremento de ventas en 2024</span><span class="text">}</span></pre>
+                    </div>
+
+                    <h3 class="text-xl font-bold mt-6 mb-2 text-slate-700 dark:text-white">Con el paquete <code>axessibility</code></h3>
+                    <p>Este paquete está diseñado específicamente para fórmulas matemáticas, pero también ayuda a exponer el contenido. Para figuras, lo ideal es asegurar que el <code>\caption</code> sea descriptivo o que el texto circundante explique la imagen.</p>
+                    <p><strong>Regla de oro:</strong> Si la imagen aporta información que no está en el texto, esa información DEBE estar en el texto alternativo o en el pie de figura.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="mates-acc" class="tab-content hidden">
+            <div class="bg-white dark:bg-slate-800 rounded-2xl p-8 card-shadow border border-transparent dark:border-slate-700">
+                <h2 class="font-serif text-3xl text-slate-800 dark:text-sky-100 mb-6">Matemáticas accesibles</h2>
+                <div class="prose dark:prose-invert max-w-none text-slate-600 dark:text-gray-300 leading-relaxed space-y-4">
+                    <p>Las fórmulas matemáticas son uno de los mayores desafíos. Un lector de pantalla normal puede leer ``x guión dos'' en lugar de ``x al cuadrado''.</p>
+
+                    <h3 class="text-xl font-bold mt-6 mb-2 text-slate-700 dark:text-white">El paquete <code>axessibility</code></h3>
+                    <p>Este paquete incrusta el código LaTeX original o MathML en el PDF, de modo que lectores especializados (como NVDA con MathPlayer) puedan leer la fórmula correctamente.</p>
+                    <div class="relative group">
+                        <button onclick="copyToClipboard(this.parentElement.nextElementSibling.innerText)" class="absolute right-2 top-2 bg-indigo-600 text-white text-xs px-2 py-1 rounded hover:bg-indigo-700 opacity-0 group-hover:opacity-100 transition-opacity">Copiar</button>
+                        <pre class="latex-block bg-gray-100 dark:bg-slate-950 p-4 rounded-lg border border-gray-200 dark:border-slate-800 text-sm overflow-x-auto"><span class="latex-cmd">\usepackage</span><span class="text">[</span><span class="latex-opt">accsupp</span><span class="text">]{</span><span class="latex-arg">axessibility</span><span class="text">}</span> 
+
+<span class="latex-cmd">\begin</span><span class="text">{</span><span class="latex-arg">equation</span><span class="text">}</span>
+    <span class="latex-math">E = mc^2</span>
+<span class="latex-cmd">\end</span><span class="text">{</span><span class="latex-arg">equation</span><span class="text">}</span></pre>
+                    </div>
+                    <p>Al copiar y pegar la fórmula desde el PDF, se copiará el código LaTeX, lo cual también es excelente para la accesibilidad cognitiva y la reutilización.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="idiomas" class="tab-content hidden">
+            <div class="bg-white dark:bg-slate-800 rounded-2xl p-8 card-shadow border border-transparent dark:border-slate-700">
+                <h2 class="font-serif text-3xl text-slate-800 dark:text-sky-100 mb-6">Gestión de idiomas con <code>babel</code></h2>
+                <div class="prose dark:prose-invert max-w-none text-slate-600 dark:text-gray-300 leading-relaxed space-y-4">
+                    <p>Para que un lector de pantalla pronuncie correctamente el texto, debe saber en qué idioma está. Si el PDF está en español pero el lector cree que es inglés, sonará ininteligible.</p>
+
+                    <h3 class="text-xl font-bold mt-6 mb-2 text-slate-700 dark:text-white">Configuración correcta</h3>
+                    <p>Usar <code>babel</code> define las reglas tipográficas, pero debemos asegurarnos de que esta información pase al PDF.</p>
+                    <div class="relative group">
+                        <button onclick="copyToClipboard(this.parentElement.nextElementSibling.innerText)" class="absolute right-2 top-2 bg-indigo-600 text-white text-xs px-2 py-1 rounded hover:bg-indigo-700 opacity-0 group-hover:opacity-100 transition-opacity">Copiar</button>
+                        <pre class="latex-block bg-gray-100 dark:bg-slate-950 p-4 rounded-lg border border-gray-200 dark:border-slate-800 text-sm overflow-x-auto"><span class="latex-cmd">\usepackage</span><span class="text">[</span><span class="latex-opt">spanish, es-tabla</span><span class="text">]{</span><span class="latex-arg">babel</span><span class="text">}</span>
+<span class="latex-cmd">\hypersetup</span><span class="text">{</span>
+    <span class="latex-opt">pdflang={es-ES}</span>
+<span class="text">}</span></pre>
+                    </div>
+
+                    <h3 class="text-xl font-bold mt-6 mb-2 text-slate-700 dark:text-white">Cambio de idioma</h3>
+                    <p>Si citas un texto en otro idioma, márcalo para que el lector cambie de acento.</p>
+                    <div class="relative group">
+                        <button onclick="copyToClipboard(this.parentElement.nextElementSibling.innerText)" class="absolute right-2 top-2 bg-indigo-600 text-white text-xs px-2 py-1 rounded hover:bg-indigo-700 opacity-0 group-hover:opacity-100 transition-opacity">Copiar</button>
+                        <pre class="latex-block bg-gray-100 dark:bg-slate-950 p-4 rounded-lg border border-gray-200 dark:border-slate-800 text-sm overflow-x-auto">Como se dice en inglés: <span class="latex-cmd">\foreignlanguage</span><span class="text">{</span><span class="latex-arg">english</span><span class="text">}{</span>This is an example<span class="text">}</span>.</pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="validacion" class="tab-content hidden">
+            <div class="bg-white dark:bg-slate-800 rounded-2xl p-8 card-shadow border border-transparent dark:border-slate-700">
+                <h2 class="font-serif text-3xl text-slate-800 dark:text-sky-100 mb-6">Herramientas de validación</h2>
+                <div class="prose dark:prose-invert max-w-none text-slate-600 dark:text-gray-300 leading-relaxed space-y-4">
+                    <p>¿Cómo sabes si tu PDF es realmente accesible? Necesitas validarlo.</p>
+                    
+                    <div class="grid md:grid-cols-2 gap-6 mt-6">
+                        <div class="bg-gray-50 dark:bg-slate-900 p-6 rounded-xl border border-gray-200 dark:border-slate-700">
+                            <h3 class="font-bold text-lg text-indigo-600 dark:text-sky-400 mb-2">PAC (PDF Accessibility Checker)</h3>
+                            <p class="text-sm">Herramienta gratuita (Windows) que analiza tu PDF contra el estándar PDF/UA. Te muestra el árbol de etiquetas y marca errores de estructura, contraste y metadatos.</p>
+                        </div>
+                        <div class="bg-gray-50 dark:bg-slate-900 p-6 rounded-xl border border-gray-200 dark:border-slate-700">
+                            <h3 class="font-bold text-lg text-indigo-600 dark:text-sky-400 mb-2">Adobe Acrobat Pro</h3>
+                            <p class="text-sm">Tiene un comprobador de accesibilidad integrado muy potente que permite, además, reparar manualmente las etiquetas del PDF si LaTeX no lo hizo perfecto.</p>
+                        </div>
+                    </div>
+                    
+                    <h3 class="text-xl font-bold mt-6 mb-2 text-slate-700 dark:text-white">Checklist básico</h3>
+                    <ul class="list-disc list-inside space-y-2">
+                        <li>✅ El documento tiene Título y Autor en los metadatos.</li>
+                        <li>✅ El idioma principal está definido.</li>
+                        <li>✅ Las imágenes tienen texto alternativo.</li>
+                        <li>✅ Los encabezados siguen un orden lógico (H1, luego H2, etc.).</li>
+                        <li>✅ El contraste de color es suficiente.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="patologias" class="tab-content hidden">
+            <div class="bg-white dark:bg-slate-800 rounded-2xl p-8 card-shadow border border-transparent dark:border-slate-700">
+                <h2 class="font-serif text-3xl text-slate-800 dark:text-sky-100 mb-6">Adaptaciones para diversas patologías</h2>
+                <div class="prose dark:prose-invert max-w-none text-slate-600 dark:text-gray-300 leading-relaxed space-y-4">
+                    <p>La accesibilidad no es solo para personas ciegas. LaTeX permite adaptar los documentos para una amplia gama de necesidades neurodivergentes y visuales.</p>
+
+                    <div class="grid md:grid-cols-2 gap-8 mt-6">
+                        <!-- Baja Visión -->
+                        <div class="bg-blue-50 dark:bg-blue-900/20 p-6 rounded-xl border border-blue-100 dark:border-blue-800">
+                            <h3 class="flex items-center gap-2 font-bold text-blue-800 dark:text-blue-200 mb-3 text-xl">
+                                <i class="ph-fill ph-eyeglasses"></i> Baja visión
+                            </h3>
+                            <p class="text-sm mb-3">Las personas con baja visión necesitan textos grandes y alto contraste. LaTeX facilita crear una versión alternativa del documento con solo cambiar la clase.</p>
+                            <ul class="list-disc list-inside text-sm space-y-1">
+                                <li>Usa <code>extarticle</code> para tamaños base mayores (14pt, 17pt, 20pt).</li>
+                                <li>Evita columnas múltiples; el texto debe fluir linealmente.</li>
+                                <li>Usa <code>\usepackage{pagecolor}</code> para fondos oscuros y texto claro si es necesario.</li>
+                            </ul>
+                        </div>
+
+                        <!-- Dislexia -->
+                        <div class="bg-amber-50 dark:bg-amber-900/20 p-6 rounded-xl border border-amber-100 dark:border-amber-800">
+                            <h3 class="flex items-center gap-2 font-bold text-amber-800 dark:text-amber-200 mb-3 text-xl">
+                                <i class="ph-fill ph-book-open"></i> Dislexia
+                            </h3>
+                            <p class="text-sm mb-3">La lectura se facilita con fuentes sans-serif, espaciado generoso y evitando la justificación forzada que crea ``ríos'' en blanco.</p>
+                            <ul class="list-disc list-inside text-sm space-y-1">
+                                <li>Fuente: <strong>Helvetica</strong>, <strong>Arial</strong> o <strong>Verdana</strong> (usando XeLaTeX).</li>
+                                <li>Interlineado: 1.5 es ideal.</li>
+                                <li>Alineación: A la izquierda (<code>\raggedright</code> o paquete <code>ragged2e</code>).</li>
+                                <li>Evitar cursivas extensas.</li>
+                            </ul>
+                        </div>
+
+                        <!-- TDAH -->
+                        <div class="bg-green-50 dark:bg-green-900/20 p-6 rounded-xl border border-green-100 dark:border-green-800">
+                            <h3 class="flex items-center gap-2 font-bold text-green-800 dark:text-green-200 mb-3 text-xl">
+                                <i class="ph-fill ph-lightning"></i> TDAH
+                            </h3>
+                            <p class="text-sm mb-3">El objetivo es mantener la atención y reducir la carga cognitiva visual.</p>
+                            <ul class="list-disc list-inside text-sm space-y-1">
+                                <li>Estructura clara: Títulos y subtítulos frecuentes.</li>
+                                <li>Párrafos cortos y uso de listas con viñetas.</li>
+                                <li>Cajas de resumen o ``A destacar'' para información clave (<code>tcolorbox</code>).</li>
+                                <li>Uso estratégico del color para enfatizar, sin saturar.</li>
+                            </ul>
+                        </div>
+
+                        <!-- TEA -->
+                        <div class="bg-purple-50 dark:bg-purple-900/20 p-6 rounded-xl border border-purple-100 dark:border-purple-800">
+                            <h3 class="flex items-center gap-2 font-bold text-purple-800 dark:text-purple-200 mb-3 text-xl">
+                                <i class="ph-fill ph-puzzle-piece"></i> TEA (Autismo)
+                            </h3>
+                            <p class="text-sm mb-3">Se beneficia de la claridad, la literalidad y la consistencia visual.</p>
+                            <ul class="list-disc list-inside text-sm space-y-1">
+                                <li>Lenguaje claro y directo, evitando metáforas complejas.</li>
+                                <li>Diseño minimalista y consistente en todo el documento.</li>
+                                <li>Instrucciones paso a paso numeradas.</li>
+                                <li>Uso de pictogramas o iconos para señalizar tipos de contenido.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="formatos" class="tab-content hidden">
+            <div class="bg-white dark:bg-slate-800 rounded-2xl p-8 card-shadow border border-transparent dark:border-slate-700">
+                <h2 class="font-serif text-3xl text-slate-800 dark:text-sky-100 mb-6">Formatos y tamaños: Folio y letra</h2>
+                <div class="prose dark:prose-invert max-w-none text-slate-600 dark:text-gray-300 leading-relaxed space-y-4">
+                    <p>Adaptar el tamaño del papel y de la letra es fundamental para la accesibilidad física y visual. LaTeX permite cambiar esto con una sola línea de código, permitiendo generar múltiples versiones del mismo documento (ej: una estándar y una de macrotipo).</p>
+
+                    <h3 class="text-xl font-bold mt-6 mb-2 text-slate-700 dark:text-white">Cambiar tamaño de papel</h3>
+                    <p>El paquete <code>geometry</code> es la clave. Para personas con dificultades de manipulación, un formato A5 puede ser más manejable que un A4.</p>
+                    <div class="relative group">
+                        <button onclick="copyToClipboard(this.parentElement.nextElementSibling.innerText)" class="absolute right-2 top-2 bg-indigo-600 text-white text-xs px-2 py-1 rounded hover:bg-indigo-700 opacity-0 group-hover:opacity-100 transition-opacity">Copiar</button>
+                        <pre class="latex-block bg-gray-100 dark:bg-slate-950 p-4 rounded-lg border border-gray-200 dark:border-slate-800 text-sm overflow-x-auto"><span class="latex-cmd">\usepackage</span><span class="text">[</span><span class="latex-opt">a4paper</span><span class="text">]{</span><span class="latex-arg">geometry</span><span class="text">}</span>
+
+<span class="latex-cmd">\usepackage</span><span class="text">[</span><span class="latex-opt">a3paper, landscape</span><span class="text">]{</span><span class="latex-arg">geometry</span><span class="text">}</span></pre>
+                    </div>
+
+                    <h3 class="text-xl font-bold mt-6 mb-2 text-slate-700 dark:text-white">Aumentar el tamaño de letra (Macrotipo)</h3>
+                    <p>Las clases estándar (<code>article</code>, <code>book</code>) solo soportan hasta 12pt. Para tamaños mayores, necesarios para baja visión, usamos la clase <code>extarticle</code> o el paquete <code>anyfontsize</code>.</p>
+                    
+                    <div class="relative group">
+                        <button onclick="copyToClipboard(this.parentElement.nextElementSibling.innerText)" class="absolute right-2 top-2 bg-indigo-600 text-white text-xs px-2 py-1 rounded hover:bg-indigo-700 opacity-0 group-hover:opacity-100 transition-opacity">Copiar</button>
+                        <pre class="latex-block bg-gray-100 dark:bg-slate-950 p-4 rounded-lg border border-gray-200 dark:border-slate-800 text-sm overflow-x-auto"><span class="latex-cmd">\documentclass</span><span class="text">[</span><span class="latex-opt">17pt</span><span class="text">]{</span><span class="latex-arg">extarticle</span><span class="text">}</span>
+
+<span class="latex-cmd">\usepackage</span><span class="text">{</span><span class="latex-arg">fontsize</span><span class="text">}</span>
+<span class="latex-cmd">\changefontsize</span><span class="text">[</span><span class="latex-opt">28pt</span><span class="text">]{</span><span class="latex-arg">24pt</span><span class="text">}</span></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="casos" class="tab-content hidden">
+            <div class="bg-white dark:bg-slate-800 rounded-2xl p-8 card-shadow border border-transparent dark:border-slate-700">
+                <h2 class="font-serif text-3xl text-slate-800 dark:text-sky-100 mb-6">Casos prácticos</h2>
+                <div class="prose dark:prose-invert max-w-none text-slate-600 dark:text-gray-300 leading-relaxed space-y-4">
+                    <p>A continuación presentamos 4 casos de uso reales para aplicar lo aprendido.</p>
+
+                    <!-- Caso 1 -->
+                    <div class="bg-gray-50 dark:bg-slate-900 p-6 rounded-xl border border-gray-200 dark:border-slate-700 mb-6">
+                        <h3 class="font-bold text-lg text-indigo-600 dark:text-sky-400 mb-2">Caso 1: Examen accesible para dislexia</h3>
+                        <p class="text-sm mb-4"><strong>Objetivo:</strong> Crear un examen claro, sin distracciones visuales y con tipografía adaptada.</p>
+                        <div class="relative group">
+                            <button onclick="copyToClipboard(this.parentElement.nextElementSibling.innerText)" class="absolute right-2 top-2 bg-indigo-600 text-white text-xs px-2 py-1 rounded hover:bg-indigo-700 opacity-0 group-hover:opacity-100 transition-opacity">Copiar</button>
+                            <pre class="latex-block bg-white dark:bg-slate-950 p-4 rounded-lg border border-gray-300 dark:border-slate-800 text-xs overflow-x-auto"><span class="latex-cmd">\documentclass</span><span class="text">[</span><span class="latex-opt">12pt, a4paper</span><span class="text">]{</span><span class="latex-arg">article</span><span class="text">}</span>
+<span class="latex-cmd">\usepackage</span><span class="text">{</span><span class="latex-arg">fontspec</span><span class="text">}</span>
+<span class="latex-cmd">\setmainfont</span><span class="text">{</span><span class="latex-arg">Arial</span><span class="text">}</span> 
+<span class="latex-cmd">\usepackage</span><span class="text">[</span><span class="latex-opt">document</span><span class="text">]{</span><span class="latex-arg">ragged2e</span><span class="text">}</span> 
+<span class="latex-cmd">\usepackage</span><span class="text">{</span><span class="latex-arg">setspace</span><span class="text">}</span>
+<span class="latex-cmd">\onehalfspacing</span> 
+<span class="latex-cmd">\usepackage</span><span class="text">{</span><span class="latex-arg">geometry</span><span class="text">}</span>
+<span class="latex-cmd">\geometry</span><span class="text">{</span><span class="latex-opt">margin=2.5cm</span><span class="text">}</span>
+
+<span class="latex-cmd">\begin</span><span class="text">{</span><span class="latex-arg">document</span><span class="text">}</span>
+<span class="latex-cmd">\section*</span><span class="text">{</span><span class="latex-arg">Examen de Historia</span><span class="text">}</span>
+Responde a las siguientes preguntas:
+<span class="latex-cmd">\begin</span><span class="text">{</span><span class="latex-arg">enumerate</span><span class="text">}</span>
+    <span class="latex-cmd">\item</span> <span class="text">¿En qué año comenzó la Revolución Francesa?</span>
+    <span class="latex-cmd">\vspace</span><span class="text">{</span><span class="latex-arg">3cm</span><span class="text">}</span> 
+<span class="latex-cmd">\end</span><span class="text">{</span><span class="latex-arg">enumerate</span><span class="text">}</span>
+<span class="latex-cmd">\end</span><span class="text">{</span><span class="latex-arg">document</span><span class="text">}</span></pre>
+                        </div>
+                    </div>
+
+                    <!-- Caso 2 -->
+                    <div class="bg-gray-50 dark:bg-slate-900 p-6 rounded-xl border border-gray-200 dark:border-slate-700 mb-6">
+                        <h3 class="font-bold text-lg text-indigo-600 dark:text-sky-400 mb-2">Caso 2: Documento para baja visión (Macrotipo)</h3>
+                        <p class="text-sm mb-4"><strong>Objetivo:</strong> Maximizar el tamaño de letra y contraste para lectura cómoda.</p>
+                        <div class="relative group">
+                            <button onclick="copyToClipboard(this.parentElement.nextElementSibling.innerText)" class="absolute right-2 top-2 bg-indigo-600 text-white text-xs px-2 py-1 rounded hover:bg-indigo-700 opacity-0 group-hover:opacity-100 transition-opacity">Copiar</button>
+                            <pre class="latex-block bg-white dark:bg-slate-950 p-4 rounded-lg border border-gray-300 dark:border-slate-800 text-xs overflow-x-auto"><span class="latex-cmd">\documentclass</span><span class="text">[</span><span class="latex-opt">20pt</span><span class="text">]{</span><span class="latex-arg">extarticle</span><span class="text">}</span>
+<span class="latex-cmd">\usepackage</span><span class="text">{</span><span class="latex-arg">geometry</span><span class="text">}</span>
+<span class="latex-cmd">\geometry</span><span class="text">{</span><span class="latex-opt">a4paper, margin=1.5cm</span><span class="text">}</span>
+<span class="latex-cmd">\usepackage</span><span class="text">{</span><span class="latex-arg">xcolor</span><span class="text">}</span>
+<span class="latex-cmd">\pagecolor</span><span class="text">{</span><span class="latex-arg">black</span><span class="text">}</span>
+<span class="latex-cmd">\color</span><span class="text">{</span><span class="latex-arg">yellow</span><span class="text">}</span> 
+<span class="latex-cmd">\usepackage</span><span class="text">{</span><span class="latex-arg">fontspec</span><span class="text">}</span>
+<span class="latex-cmd">\setmainfont</span><span class="text">{</span><span class="latex-arg">Verdana</span><span class="text">}</span>
+
+<span class="latex-cmd">\begin</span><span class="text">{</span><span class="latex-arg">document</span><span class="text">}</span>
+<span class="latex-cmd">\section</span><span class="text">{</span><span class="latex-arg">Introducción</span><span class="text">}</span>
+Este documento está optimizado para baja visión con alto contraste.
+<span class="latex-cmd">\end</span><span class="text">{</span><span class="latex-arg">document</span><span class="text">}</span></pre>
+                        </div>
+                    </div>
+
+                    <!-- Caso 3 -->
+                    <div class="bg-gray-50 dark:bg-slate-900 p-6 rounded-xl border border-gray-200 dark:border-slate-700 mb-6">
+                        <h3 class="font-bold text-lg text-indigo-600 dark:text-sky-400 mb-2">Caso 3: Tesis científica con fórmulas accesibles</h3>
+                        <p class="text-sm mb-4"><strong>Objetivo:</strong> Asegurar que las fórmulas matemáticas sean legibles por lectores de pantalla.</p>
+                        <div class="relative group">
+                            <button onclick="copyToClipboard(this.parentElement.nextElementSibling.innerText)" class="absolute right-2 top-2 bg-indigo-600 text-white text-xs px-2 py-1 rounded hover:bg-indigo-700 opacity-0 group-hover:opacity-100 transition-opacity">Copiar</button>
+                            <pre class="latex-block bg-white dark:bg-slate-950 p-4 rounded-lg border border-gray-300 dark:border-slate-800 text-xs overflow-x-auto"><span class="latex-cmd">\documentclass</span><span class="text">{</span><span class="latex-arg">article</span><span class="text">}</span>
+<span class="latex-cmd">\usepackage</span><span class="text">[</span><span class="latex-opt">accsupp</span><span class="text">]{</span><span class="latex-arg">axessibility</span><span class="text">}</span> 
+<span class="latex-cmd">\usepackage</span><span class="text">{</span><span class="latex-arg">amsmath</span><span class="text">}</span>
+<span class="latex-cmd">\usepackage</span><span class="text">[</span><span class="latex-opt">pdftitle={Tesis}, pdflang={es-ES}</span><span class="text">]{</span><span class="latex-arg">hyperref</span><span class="text">}</span>
+
+<span class="latex-cmd">\begin</span><span class="text">{</span><span class="latex-arg">document</span><span class="text">}</span>
+La solución de la ecuación cuadrática es:
+<span class="latex-cmd">\begin</span><span class="text">{</span><span class="latex-arg">equation</span><span class="text">}</span>
+    <span class="latex-math">x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}</span>
+<span class="latex-cmd">\end</span><span class="text">{</span><span class="latex-arg">equation</span><span class="text">}</span>
+<span class="latex-cmd">\end</span><span class="text">{</span><span class="latex-arg">document</span><span class="text">}</span></pre>
+                        </div>
+                    </div>
+
+                    <!-- Caso 4 -->
+                    <div class="bg-gray-50 dark:bg-slate-900 p-6 rounded-xl border border-gray-200 dark:border-slate-700">
+                        <h3 class="font-bold text-lg text-indigo-600 dark:text-sky-400 mb-2">Caso 4: Material de apoyo para TEA</h3>
+                        <p class="text-sm mb-4"><strong>Objetivo:</strong> Estructura muy clara, uso de iconos visuales y lenguaje directo.</p>
+                        <div class="relative group">
+                            <button onclick="copyToClipboard(this.parentElement.nextElementSibling.innerText)" class="absolute right-2 top-2 bg-indigo-600 text-white text-xs px-2 py-1 rounded hover:bg-indigo-700 opacity-0 group-hover:opacity-100 transition-opacity">Copiar</button>
+                            <pre class="latex-block bg-white dark:bg-slate-950 p-4 rounded-lg border border-gray-300 dark:border-slate-800 text-xs overflow-x-auto"><span class="latex-cmd">\documentclass</span><span class="text">{</span><span class="latex-arg">article</span><span class="text">}</span>
+<span class="latex-cmd">\usepackage</span><span class="text">{</span><span class="latex-arg">fontawesome5</span><span class="text">}</span> 
+<span class="latex-cmd">\usepackage</span><span class="text">{</span><span class="latex-arg">tcolorbox</span><span class="text">}</span> 
+<span class="latex-cmd">\usepackage</span><span class="text">[</span><span class="latex-opt">document</span><span class="text">]{</span><span class="latex-arg">ragged2e</span><span class="text">}</span>
+
+<span class="latex-cmd">\begin</span><span class="text">{</span><span class="latex-arg">document</span><span class="text">}</span>
+<span class="latex-cmd">\section*</span><span class="text">{</span><span class="latex-arg">Instrucciones de Laboratorio</span><span class="text">}</span>
+
+<span class="latex-cmd">\begin</span><span class="text">{</span><span class="latex-arg">tcolorbox</span><span class="text">}[</span><span class="latex-opt">colback=green!10, colframe=green!70!black, title=\faCheckCircle\ Pasos a seguir</span><span class="text">]</span>
+<span class="latex-cmd">\begin</span><span class="text">{</span><span class="latex-arg">enumerate</span><span class="text">}</span>
+    <span class="latex-cmd">\item</span> <span class="text">Ponte las gafas de seguridad.</span>
+    <span class="latex-cmd">\item</span> <span class="text">Enciende el microscopio.</span>
+<span class="latex-cmd">\end</span><span class="text">{</span><span class="latex-arg">enumerate</span><span class="text">}</span>
+<span class="latex-cmd">\end</span><span class="text">{</span><span class="latex-arg">tcolorbox</span><span class="text">}</span>
+
+<span class="latex-cmd">\begin</span><span class="text">{</span><span class="latex-arg">tcolorbox</span><span class="text">}[</span><span class="latex-opt">colback=red!10, colframe=red!70!black, title=\faExclamationTriangle\ Peligro</span><span class="text">]</span>
+    No toques el mechero encendido.
+<span class="latex-cmd">\end</span><span class="text">{</span><span class="latex-arg">tcolorbox</span><span class="text">}</span>
+<span class="latex-cmd">\end</span><span class="text">{</span><span class="latex-arg">document</span><span class="text">}</span></pre>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="text-center p-6 mt-8 border-t border-gray-200 dark:border-gray-800">
+        <p class="text-sm text-slate-500 dark:text-gray-400">&copy; 2026 Oficina de Software Libre, Universidad Complutense de Madrid.</p>
+        <p class="text-xs text-slate-400 dark:text-gray-500 mt-1">Extracto del libro ``Documentación Inclusiva con LaTeX''.</p>
+    </footer>
+
+    <script>
+        function setTheme(themeName) {
+            const html = document.documentElement;
+            html.classList.remove('dark', 'theme-eclipse');
+            
+            if (themeName === 'dark') {
+                html.classList.add('dark');
+            } else if (themeName === 'eclipse') {
+                html.classList.add('theme-eclipse'); 
+            } else {
+                html.classList.add('light'); 
+            }
+        }
+        
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(tabId).classList.remove('hidden');
+            
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-indigo-600', 'text-white', 'shadow-md', 'dark:bg-sky-600');
+                btn.classList.add('text-slate-600', 'hover:bg-gray-200', 'dark:text-gray-300');
+            });
+            
+            const activeBtn = document.querySelector(`button[onclick="switchTab('${tabId}')"]`);
+            if (activeBtn) {
+                activeBtn.classList.remove('text-slate-600', 'hover:bg-gray-200', 'dark:text-gray-300');
+                activeBtn.classList.add('bg-indigo-600', 'text-white', 'shadow-md', 'dark:bg-sky-600');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                alert("¡Código copiado al portapapeles!");
+            }).catch(err => {
+                console.error('Error al copiar: ', err);
+            });
+        }
+
+        setTheme('light');
+        switchTab('intro');
+    </script>
+</body>
+</html>
